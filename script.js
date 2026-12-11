@@ -3,7 +3,7 @@
    ============================================ */
 
 /* ---------- 版本号（缓存击穿用，修改音频资源后必须递增）---------- */
-const AUDIO_VERSION = '917'   /* v917: Rosa「羊和狼能不能有点形状啊 现在像一个游泳圈 丑」 -> 宝羊/宝狼 baby 从正圆游泳圈重做为蓬松有形状的波浪团轮廓(单条闭合 Q path, 上宽下收, amp8-9), 额前羊毛卷/尖耳伸出轮廓外, 脸缩小(rx25)下移(cy146-147)破同心, 去 halo 外圈; 成羊/成狼字节不动 */   /* v916: Rosa「狼也是 小时候圆的 狐狸小时候身体有点虚 耳朵不好看想要毛茸茸的耳朵」 -> 宝狼重做为纯圆形浅灰蓝毛球(p2wbRound, 额前一撮深毛, 小圆立耳); 宝狐躯干 p2fxFeather 纯模糊改 p2fxEdge 毛绒位移与其他宝宝质感一致, 耳朵重做(加宽圆润+连续波浪毛边单 path+整组 FurE 位移+柔化耳尖去拼贴感), 修 '>>' 笔误 */   /* v915: Rosa「豹纹全出格了 而且有的形状过于奇怪了 都不像豹纹了 羊小时候是纯圆形好不好」 -> 豹(成/宝)删 v912 越界怪环组+怪形实斑, 全部斑点按中心内收(A .90/B .84), defs 新增 p2lpClip 轮廓裁剪护栏, 补 4 枚规整小实斑; 宝羊重做为纯圆形奶白毛球(单圆轮廓+内卷毛+小垂耳, p2shRound scale2.4) */   /* v914: Rosa「再加一个小狼 参考 小时候小灰灰 长大参考夜太狼」 -> 第 18 只宠物 wolf 狼狼: PET_SVG 成狼(深钢灰冷调+深灰额发/耳尖/尾尖 夜太狼风, Edge 毛绒 seed33/scale9.5+完整黑瞳高光不啃瞳) / PET_SVG_BABY 宝狼(浅灰蓝 chibi 大头+小灰灰式额前一撮深毛+圆眼大高光, Edge seed45/scale11.5, translate(0 0) scale(1)) 双形态; PET_ID_PX 登记 p2wo/p2wb 双前缀(成宝不同前缀防串引用) / PET_CN_NAMES 狼狼 / index 选宠卡 data-pet=wolf(卡片驱动注入 SVG) / 12 道料理与成长逻辑全局共享无需改动; 付费弹窗联动文案 17->18 只; 其余 17 宠/6 株/音频/VIP 全部字节不动, styles.css 零改动, index ?v=914 x3 */
+const AUDIO_VERSION = '918'   /* v918: Rosa「幸运星就是幸运星 不要把幸运星带入别的星星 如果我抽到幸运星 我下面就只显示幸运星 不要有别的星星 要不很乱」 -> 抽中当天锁定「幸运星独占模式」: wishLuckySolo() 判定 + wishLayoutStars 独占时清空且早早 return(修 v762 清完又被补满的老问题) + wishLayoutLucky 彩虹星摆罐心 + wishFrame R 独占按罐宽自适应(20~30)描边加粗 + wishTotal 文案改「只为你留这一颗」; 隔天自动恢复纸星星 */   /* v917: Rosa「羊和狼能不能有点形状啊 现在像一个游泳圈 丑」 -> 宝羊/宝狼 baby 从正圆游泳圈重做为蓬松有形状的波浪团轮廓(单条闭合 Q path, 上宽下收, amp8-9), 额前羊毛卷/尖耳伸出轮廓外, 脸缩小(rx25)下移(cy146-147)破同心, 去 halo 外圈; 成羊/成狼字节不动 */   /* v916: Rosa「狼也是 小时候圆的 狐狸小时候身体有点虚 耳朵不好看想要毛茸茸的耳朵」 -> 宝狼重做为纯圆形浅灰蓝毛球(p2wbRound, 额前一撮深毛, 小圆立耳); 宝狐躯干 p2fxFeather 纯模糊改 p2fxEdge 毛绒位移与其他宝宝质感一致, 耳朵重做(加宽圆润+连续波浪毛边单 path+整组 FurE 位移+柔化耳尖去拼贴感), 修 '>>' 笔误 */   /* v915: Rosa「豹纹全出格了 而且有的形状过于奇怪了 都不像豹纹了 羊小时候是纯圆形好不好」 -> 豹(成/宝)删 v912 越界怪环组+怪形实斑, 全部斑点按中心内收(A .90/B .84), defs 新增 p2lpClip 轮廓裁剪护栏, 补 4 枚规整小实斑; 宝羊重做为纯圆形奶白毛球(单圆轮廓+内卷毛+小垂耳, p2shRound scale2.4) */   /* v914: Rosa「再加一个小狼 参考 小时候小灰灰 长大参考夜太狼」 -> 第 18 只宠物 wolf 狼狼: PET_SVG 成狼(深钢灰冷调+深灰额发/耳尖/尾尖 夜太狼风, Edge 毛绒 seed33/scale9.5+完整黑瞳高光不啃瞳) / PET_SVG_BABY 宝狼(浅灰蓝 chibi 大头+小灰灰式额前一撮深毛+圆眼大高光, Edge seed45/scale11.5, translate(0 0) scale(1)) 双形态; PET_ID_PX 登记 p2wo/p2wb 双前缀(成宝不同前缀防串引用) / PET_CN_NAMES 狼狼 / index 选宠卡 data-pet=wolf(卡片驱动注入 SVG) / 12 道料理与成长逻辑全局共享无需改动; 付费弹窗联动文案 17->18 只; 其余 17 宠/6 株/音频/VIP 全部字节不动, styles.css 零改动, index ?v=914 x3 */
 
 /* v631: 全站清零重启 —— 每台设备第一次加载本版本时, 清掉本地旧账号与云端登录会话 */
 const MA_WIPE_FLAG = 'ma_wiped_v631';
@@ -912,6 +912,9 @@ function luckySetDay(day) {   // 云端确认真实中奖日期后回写本地
   } catch (e) {}
 }
 function luckyClearDay() { try { localStorage.removeItem('ma_lucky_day'); } catch (e) {} }
+/* v918: 幸运星就是幸运星 —— 抽中当天, 瓶里只留这一颗大彩虹幸运星, 别的纸星星全部让位,
+   不和别的星星混在一起(刷新/重开也保持, 隔天自动恢复)。Rosa 钦定 */
+function wishLuckySolo() { try { return luckyWonToday(); } catch (e) { return false; } }
 
 /* 购物车汇总：件数、原价合计、满2件立减10、幸运星立减、魔力值抵扣、应付金额
    v736: 规则改(用户钦定 11-10) —— 满 2 件立减一直有效(独立计算, 可与下面二选一同时生效);
@@ -20129,6 +20132,13 @@ function wishLayoutStars() {
   const st = wish.state;
   const gg = wish.geom;
   if (!gg) return;
+  /* v918: 今天抽中幸运星 → 罐里只显示幸运星。这里必须早早 return:
+     v762 清完 wish.stars 后, 下面 while 立刻又把纸星星补满, 彩虹星和一堆纸星星叠在一起很乱 */
+  if (wishLuckySolo()) {
+    if (wish.stars.length) wish.stars.length = 0;
+    wish.layoutSig = 'lucky-solo';
+    return;
+  }
   const n = Math.min(st ? (st.total || 0) : 0, WISH_VISUAL_MAX);
   const cols = (st && st.colors) || [];
   const sig = n + '|' + cols.join(',');
@@ -20201,7 +20211,10 @@ function wishFrame(ts) {
     const bob = Math.sin(t * 1.2 + L.ph) * 2.2;
     const ly = L.y + bob;
     const rot = Math.sin(t * 0.8) * 0.16;
-    const R = 15;
+    const solo = wishLuckySolo();          // v918: 独占模式(瓶里只有这颗星) -> 画大一点, 罐子不空
+    /* 独占时的星径跟着罐宽走(罐内半宽 gg.hw 的 34%, 限 20~30px) ——
+       固定值在窄屏手机上会顶满整个瓶口, 在大屏上又显小 */
+    const R = solo ? Math.max(20, Math.min(30, gg.hw * 0.34)) : 15;
     const halo = ctx.createRadialGradient(L.x, ly, 2, L.x, ly, R * 3.2);
     halo.addColorStop(0, 'hsla(' + ((t * 60) % 360) + ', 90%, 70%, 0.5)');
     halo.addColorStop(1, 'hsla(' + ((t * 60) % 360) + ', 90%, 70%, 0)');
@@ -20212,7 +20225,7 @@ function wishFrame(ts) {
     for (let i = 0; i <= 4; i++) rg2.addColorStop(i / 4, 'hsl(' + ((t * 45 + i * 72) % 360) + ', 85%, 62%)');
     wishLuckyPath(ctx, L.x, ly, R, rot);
     ctx.fillStyle = rg2; ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = solo ? 2.2 : 1.6; ctx.stroke();
     ctx.globalAlpha = 1;
   }
   // 夜光呼吸: lighter 叠一层星星光(错开相位, 一闪一闪)
@@ -20307,7 +20320,10 @@ async function refreshWishState(quiet) {
     })); } catch (e) {}
     const total = document.getElementById('wishTotal');
     const n = data.total || 0;
-    total.textContent = n ? '瓶子里躺着 ' + n + ' 颗纸星星 ✨' : '瓶子里还空着… 折第一颗星星放进来吧';
+    /* v918: 独占模式不报纸星星数量 —— 说了「只留这一颗」就别再提别的星星 */
+    total.textContent = wishLuckySolo()
+      ? '今天你是幸运星 · 瓶里只为你留这一颗 🌈'
+      : (n ? '瓶子里躺着 ' + n + ' 颗纸星星 ✨' : '瓶子里还空着… 折第一颗星星放进来吧');
     wishLayoutStars();
     wishUpdateButtons();
     refreshLuckyState(true);   // v699: 彩虹幸运星在不在
@@ -20372,6 +20388,12 @@ function wishLayoutLucky() {   // 彩虹幸运星的位置(不与纸星星重叠
   if (!gg) return;
   const show = !!wish.lucky;   // v711: 幸运星常驻瓶中, 不再因"今天被抽中"而消失
   if (!show) { wish.luckyStar = null; return; }
+  if (wishLuckySolo()) {   // v918: 独占模式 —— 一颗居中, 不和纸星星挤在一起
+    if (!wish.luckyStar) wish.luckyStar = { ph: 0 };
+    wish.luckyStar.x = gg.cx;
+    wish.luckyStar.y = (gg.top + gg.bottom) / 2 - 4;
+    return;
+  }
   if (!wish.luckyStar) {
     wish.luckyStar = {
       x: gg.cx + (Math.random() * 2 - 1) * (gg.hw - 44),
@@ -20673,7 +20695,9 @@ async function openWish() {
       if (c && typeof c.total === 'number') {
         wish.state = c; wishLayoutStars(); wishUpdateButtons();
         const tt = document.getElementById('wishTotal');
-        if (tt) tt.textContent = c.total ? '瓶子里躺着 ' + c.total + ' 颗纸星星 ✨' : '瓶子里还空着… 折第一颗星星放进来吧';
+        if (tt) tt.textContent = wishLuckySolo()   // v918: 独占模式别报别的星星
+          ? '今天你是幸运星 · 瓶里只为你留这一颗 🌈'
+          : (c.total ? '瓶子里躺着 ' + c.total + ' 颗纸星星 ✨' : '瓶子里还空着… 折第一颗星星放进来吧');
       }
     } catch (e) {}
   }
@@ -20845,6 +20869,11 @@ async function wishDraw(forceNote, forceLucky) {
     wish.rise = { t0: performance.now(), color: data.color, data };
     if (data.lucky) {                     // v699: 抽中幸运星 → 弹窗 + 专属音乐
       wish.stars = [];                    // v762: 罐里小星星全让位 —— 只显示幸运星, 不和别的星星叠着
+      /* v918: 锁死独占 —— 清完不许 wishLayoutStars 再补回来(以前补满又和彩虹星叠成一团) */
+      wish.layoutSig = 'lucky-solo';
+      if (wish.geom) wish.luckyStar = { x: wish.geom.cx, y: (wish.geom.top + wish.geom.bottom) / 2 - 4, ph: 0 };
+      const tEl = document.getElementById('wishTotal');
+      if (tEl) tEl.textContent = '今天你是幸运星 · 瓶里只为你留这一颗 🌈';
       /* v732: 记下"中奖的是哪一天" —— 结算时只有当天才算数(隔天自动失效),
          群主测试模式也要记, 否则测试时看不到结算页徽章 */
       try { luckySetDay(bjDateStr()); } catch (e) {}
